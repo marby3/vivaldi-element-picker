@@ -30,7 +30,10 @@ from pathlib import Path
 
 EXT_DIR = Path(__file__).resolve().parent.parent
 FILES = ["manifest.json", "background.js", "content.js", "picker.css",
-         "popup.html", "popup.js", "README.md", "storage.js"]
+         "popup.html", "popup.js", "README.md", "storage.js", "updater.js",
+         "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
+         "icons/icon128.png"]
+REPO_RAW = "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main"
 DEFAULT_KEY = Path.home() / "workspace" / "vivaldi-element-picker-keys" / "key.pem"
 
 
@@ -120,6 +123,27 @@ def main():
     crx, ext_id = pack_crx3(args.key, pub_der, zip_bytes)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    # Signed update manifest for the folder-install self-updater
+    # (updater.js). manifest.json is served from dist/ so the folder
+    # install carries the same key (same extension ID) as the CRX.
+    dist_manifest = json.loads((EXT_DIR / "manifest.json").read_text())
+    dist_manifest["key"] = base64.b64encode(pub_der).decode()
+    if args.update_url:
+        dist_manifest["update_url"] = args.update_url
+    dist_manifest_bytes = (json.dumps(dist_manifest, ensure_ascii=False, indent=2) + "\n").encode()
+    (args.out_dir / "manifest.json").write_bytes(dist_manifest_bytes)
+    files = {}
+    for name in FILES:
+        data = dist_manifest_bytes if name == "manifest.json" else (EXT_DIR / name).read_bytes()
+        url = f"{REPO_RAW}/dist/manifest.json" if name == "manifest.json" else f"{REPO_RAW}/{name}"
+        files[name] = {"sha256": hashlib.sha256(data).hexdigest(), "url": url}
+    update_manifest = {"version": version, "files": files}
+    um_bytes = (json.dumps(update_manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+    (args.out_dir / "update-manifest.json").write_bytes(um_bytes)
+    sig = sign(args.key, um_bytes)
+    (args.out_dir / "update-manifest.json.sig").write_text(
+        base64.b64encode(sig).decode() + "\n")
+    print(f"wrote {args.out_dir / 'update-manifest.json'} (+ .sig)")
     crx_path = args.out_dir / "element-picker.crx"
     crx_path.write_bytes(crx)
     updates = (

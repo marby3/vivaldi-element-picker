@@ -1,0 +1,60 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Element Picker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "picker.css"
+      ],
+      "js": [
+        "storage.js",
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "description": "Pick page elements, hide them, and export rules in Vivaldi / AdBlock format (domain##selector).",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "manifest_version": 3,
+  "name": "Vivaldi Element Picker",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "version": "0.12.0",
+  "commands": {
+    "vep-start": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "要素ピッカーを起動"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvR97yT4NZozrijB/4DLMfOxv359BroSiojvet1IxGmnY6vv28To9eY8552FX6g5+X1jFc3XX6x8gkm7UJbk6Oxz40HoEjXtL4cRPkGZRDQGT/JNp2cx7UlBrOiCemSFyCJJtPg4n9nbNbfngdxO9pjhPGeajVLt2m7dvVOouFNtmU34ljXHc0n1rB3V8YBjuGUjCa7PnP2jISTvgumwLJUfqlHjX3+KfHID9/9l8QNrVBl0E7JisVA4uGPp5Nfp24u8eZvCsympbPxtCRBq3RZkp4ziASDigOt1m14FEM7YTyhRuzeruDbDbg4M86DAAcybz+a/Unmm3wL+TAflwVwIDAQAB",
+  "update_url": "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/dist/updates.xml"
+}
