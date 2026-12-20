@@ -40,7 +40,7 @@
     "scripting",
     "declarativeNetRequest"
   ],
-  "version": "0.12.0",
+  "version": "0.12.1",
   "commands": {
     "vep-start": {
       "suggested_key": {

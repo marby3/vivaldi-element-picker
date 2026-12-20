@@ -9,7 +9,7 @@
       "url": "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/background.js"
     },
     "content.js": {
-      "sha256": "af2e23cc954346444048b0ddbc6d7746d08dca75e2c7fe3041430231b7d935d0",
+      "sha256": "9072ce82de0c9800799ea42e98e7858d59712e24de09c6696639e071b5cf9596",
       "url": "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/content.js"
     },
     "icons/icon128.png": {
@@ -29,7 +29,7 @@
       "url": "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/icons/icon48.png"
     },
     "manifest.json": {
-      "sha256": "ca5aad8b7e861493abc6c3b0c3eb070c5358e69b313e1281ac4e5e28c22fcb7f",
+      "sha256": "6c0cac72d3e4fff5e6c9a7e2ad0d3d960fbb541d9bdb05bca45820bb896b4ebe",
       "url": "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/dist/manifest.json"
     },
     "picker.css": {
@@ -49,9 +49,9 @@
       "url": "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/storage.js"
     },
     "updater.js": {
-      "sha256": "eb1ab8ea5ebdc3082e4fa7e26077dd1a9e56a77de2f149a7bbc1ef01f7bf2a2c",
+      "sha256": "64034c29278f7fbd0a14ca12ff44f75fba21a521e7e5d090be9f0f89863b41e6",
       "url": "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/updater.js"
     }
   },
-  "version": "0.12.0"
+  "version": "0.12.1"
 }

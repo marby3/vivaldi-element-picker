@@ -118,6 +118,9 @@
   async function runUpdate() {
     btn.disabled = true;
     try {
+      // Folder pick / permission re-grant needs transient user
+      // activation, so do it first, while the click still counts.
+      const dir = await ensureFolder();
       say("更新を確認しています…");
       const manifest = await fetchSignedManifest();
       const current = chrome.runtime.getManifest().version;
@@ -145,7 +148,6 @@
         }
         downloads.push([path, buf]);
       }
-      const dir = await ensureFolder();
       for (const [path, buf] of downloads) await writeFile(dir, path, buf);
       say(`v${manifest.version} に更新しました。再読み込みします…`);
       setTimeout(() => chrome.runtime.reload(), 600);
