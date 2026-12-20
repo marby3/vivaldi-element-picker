@@ -31,6 +31,7 @@ from pathlib import Path
 EXT_DIR = Path(__file__).resolve().parent.parent
 FILES = ["manifest.json", "background.js", "content.js", "picker.css",
          "popup.html", "popup.js", "README.md", "storage.js", "updater.js",
+         "updater.html",
          "icons/icon16.png", "icons/icon32.png", "icons/icon48.png",
          "icons/icon128.png"]
 REPO_RAW = "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main"

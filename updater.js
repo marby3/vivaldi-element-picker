@@ -14,7 +14,7 @@
   const MANIFEST_URL = "https://raw.githubusercontent.com/marby3/vivaldi-element-picker/main/dist/update-manifest.json";
   const SIG_URL = MANIFEST_URL + ".sig";
   const PUBLIC_KEY_B64 = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvR97yT4NZozrijB/4DLMfOxv359BroSiojvet1IxGmnY6vv28To9eY8552FX6g5+X1jFc3XX6x8gkm7UJbk6Oxz40HoEjXtL4cRPkGZRDQGT/JNp2cx7UlBrOiCemSFyCJJtPg4n9nbNbfngdxO9pjhPGeajVLt2m7dvVOouFNtmU34ljXHc0n1rB3V8YBjuGUjCa7PnP2jISTvgumwLJUfqlHjX3+KfHID9/9l8QNrVBl0E7JisVA4uGPp5Nfp24u8eZvCsympbPxtCRBq3RZkp4ziASDigOt1m14FEM7YTyhRuzeruDbDbg4M86DAAcybz+a/Unmm3wL+TAflwVwIDAQAB";
-  const ALLOWED_PATH = /^(manifest\.json|background\.js|content\.js|picker\.css|popup\.html|popup\.js|storage\.js|updater\.js|README\.md|icons\/icon(16|32|48|128)\.png)$/;
+  const ALLOWED_PATH = /^(manifest\.json|background\.js|content\.js|picker\.css|popup\.html|popup\.js|storage\.js|updater\.js|updater\.html|README\.md|icons\/icon(16|32|48|128)\.png)$/;
 
   const btn = document.getElementById("self-update");
   const note = document.getElementById("self-update-note");
@@ -149,6 +149,13 @@
         downloads.push([path, buf]);
       }
       for (const [path, buf] of downloads) await writeFile(dir, path, buf);
+      // Read back: confirm the folder we wrote really is at the new
+      // version (catches picking a different copy of the folder).
+      const fh = await dir.getFileHandle("manifest.json");
+      const written = JSON.parse(await (await fh.getFile()).text());
+      if (written.version !== manifest.version) {
+        throw new Error(`書き込み先フォルダの版数が v${written.version} のままです。読み込んでいるフォルダと違う可能性があります`);
+      }
       say(`v${manifest.version} に更新しました。再読み込みします…`);
       setTimeout(() => chrome.runtime.reload(), 600);
     } catch (e) {
@@ -168,5 +175,6 @@
       }
     });
   } catch (_) {}
+  say(`現在のバージョン: v${chrome.runtime.getManifest().version}`);
   btn.addEventListener("click", runUpdate);
 })();

@@ -418,3 +418,10 @@ importFileInput.addEventListener("change", async () => {
   try { currentDomain = new URL(tab.url).hostname; } catch (_) { currentDomain = ""; }
   render();
 })();
+
+// Self-update runs in its own tab: the folder-permission dialog would
+// close the popup and kill the update flow mid-way.
+document.getElementById("self-update")?.addEventListener("click", () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL("updater.html") });
+  window.close();
+});

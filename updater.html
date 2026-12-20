@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Element Picker アップデート</title>
+<style>
+  body { font-family: sans-serif; margin: 24px; line-height: 1.7; color: #222; }
+  button { font-size: 17px; padding: 14px 22px; border: 0; border-radius: 10px;
+           background: #e95420; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .55; }
+  #self-update-note { margin-top: 16px; font-size: 16px; }
+  .sub { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Element Picker アップデート</h1>
+<p>フォルダ読み込み版の自己更新です。GitHub上の更新情報を署名とハッシュで
+検証してから、拡張フォルダへ書き込んで再読み込みします。</p>
+<button id="self-update">更新を確認して適用</button>
+<p id="self-update-note"></p>
+<p class="sub">初回だけ、拡張のフォルダ（manifest.json がある場所）の選択と
+アクセス許可が必要です。読み込んでいるフォルダと違うコピーを選ぶと更新されません。</p>
+<script src="updater.js"></script>
+</body>
+</html>
