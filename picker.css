@@ -1,0 +1,52 @@
+/* While picking, long-press must pick — never start text selection/callout. */
+html.vep-picking, html.vep-picking * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+.vep-highlight {
+  outline: 3px solid #e95420 !important;
+  outline-offset: -3px !important;
+  cursor: crosshair !important;
+}
+#vep-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483646 !important;
+  background: rgba(233, 84, 32, 0.04) !important;
+  cursor: crosshair !important;
+  touch-action: none !important;
+}
+#vep-bar {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 16px !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  background: #1e1e24 !important;
+  color: #fff !important;
+  font: 13px/1.5 -apple-system, "Segoe UI", sans-serif !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,.45) !important;
+  max-width: min(720px, 92vw) !important;
+}
+#vep-bar .vep-bar-title { font-weight: 700; margin-bottom: 2px; }
+#vep-bar .vep-bar-selector {
+  font-family: Consolas, monospace !important;
+  font-size: 12px !important;
+  word-break: break-all !important;
+  opacity: .92;
+  margin-bottom: 8px;
+}
+#vep-bar button {
+  background: #3a3a44 !important; color: #fff !important;
+  border: 0 !important; border-radius: 6px !important;
+  padding: 10px 14px !important; min-height: 42px !important; margin-right: 6px !important; cursor: pointer !important;
+  touch-action: manipulation !important;
+}
+@media (max-width: 600px) {
+  #vep-bar { left: 8px !important; right: 8px !important; bottom: 8px !important; transform: none !important; max-width: none !important; }
+}
+#vep-bar #vep-save { background: #e95420 !important; }
+#vep-bar #vep-save:disabled { opacity: .45; cursor: default !important; }

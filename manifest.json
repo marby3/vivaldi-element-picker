@@ -1,0 +1,46 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Element Picker"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "picker.css"
+      ],
+      "js": [
+        "storage.js",
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "description": "Pick page elements, hide them, and export rules in Vivaldi / AdBlock format (domain##selector).",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "manifest_version": 3,
+  "name": "Vivaldi Element Picker",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "version": "0.11.0",
+  "commands": {
+    "vep-start": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "要素ピッカーを起動"
+    }
+  }
+}

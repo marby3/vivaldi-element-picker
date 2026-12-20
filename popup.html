@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 320px; min-width: 320px; max-width: 320px; }
+  body { font: 14px/1.5 -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 12px; color: #222; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  h2 { font-size: 13px; margin: 14px 0 4px; color: #555; }
+  button { display: block; width: 100%; padding: 10px 12px; min-height: 44px; border-radius: 8px; border: 1px solid #ccc; background: #f5f5f5; cursor: pointer; margin: 0 0 8px; font-size: 14px; text-align: center; }
+  #start { background: #e95420; color: #fff; border-color: #e95420; font-weight: 700; }
+  .rule { display: flex; gap: 8px; align-items: center; width: 100%; padding: 7px 0; border-top: 1px solid #eee; }
+  .rule code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: break-all; font-size: 11px; }
+  .rule button { flex: 0 0 64px; width: 64px; min-height: 36px; padding: 5px 4px; margin: 0; font-size: 12px; }
+  .rule.disabled code { opacity: .5; }
+  .rule .toggle { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 10px; color: #555; cursor: pointer; }
+  .rule .toggle input { width: 20px; height: 20px; margin: 0; }
+  textarea { width: 100%; min-height: 64px; border: 1px solid #ccc; border-radius: 8px; padding: 8px; font-size: 12px; margin: 0 0 8px; }
+  #import-panel { display: none; border: 1px solid #e95420; border-radius: 8px; padding: 10px; margin: 0 0 8px; }
+  .note { color: #666; font-size: 12px; margin: 0 0 8px; }
+  .empty { color: #777; padding: 6px 0; }
+  .domain { font-weight: 700; font-size: 12px; margin-top: 8px; }
+  #msg { color: #0a7a2f; min-height: 20px; }
+</style>
+</head>
+<body>
+  <h1>Vivaldi Element Picker</h1>
+  <button id="start">このページで要素を選ぶ</button>
+  <button id="undo">直前のブロックを取り消す</button>
+  <label style="display:flex;gap:8px;align-items:center;padding:8px 2px;cursor:pointer">
+    <input id="pause-current" type="checkbox" style="width:20px;height:20px">
+    <span id="pause-label">このサイトでは一時停止</span>
+  </label>
+  <button id="cleanup">ランダム名っぽい古いルールを掃除</button>
+  <div id="msg"></div>
+
+  <h2>このサイトのブロック中リスト</h2>
+  <p class="note">「有効」のチェックを外すと、そのブロックだけ個別に無効化できます（ルールは残ります）。</p>
+  <div id="list-current"></div>
+
+  <h2>すべてのサイトのブロック中リスト</h2>
+  <div id="list-all"></div>
+
+  <h2>書き出し</h2>
+  <button id="export">ルールを書き出す (.txt・Vivaldi本体用)</button>
+  <button id="copy">ルールをコピー (.txt形式)</button>
+
+  <h2>バックアップ（インポート／エクスポート）</h2>
+  <p class="note">JSONには無効化したルール・通信ブロック・サイト一時停止も含まれます。拡張を上書き更新する前や、別端末へ移すときに書き出しておくと、取り込みで戻せます。</p>
+  <button id="export-json">バックアップを書き出す (.json)</button>
+  <button id="copy-json">バックアップをコピー (.json)</button>
+  <button id="import-file-btn">ファイルから取り込む (.json / .txt)</button>
+  <input id="import-file" type="file" accept=".json,.txt,application/json,text/plain" style="display:none">
+  <textarea id="import-text" placeholder="または、ここにバックアップJSON / ルール(.txt形式)を貼り付け"></textarea>
+  <button id="import-paste">貼り付けた内容を取り込む</button>
+  <div id="import-panel">
+    <div id="import-summary"></div>
+    <button id="import-merge">追加で取り込む（今のルールは残す）</button>
+    <button id="import-replace">置き換えて取り込む（今のルールを消す）</button>
+    <button id="import-cancel">キャンセル</button>
+  </div>
+  <button id="clear-current">このサイト分を全削除</button>
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
