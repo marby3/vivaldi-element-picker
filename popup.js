@@ -18,7 +18,16 @@ function groupRules(rules) {
   }
   return [...map.values()];
 }
-function ruleRow(group, counts) {
+function groupStatus(group, counts, paused) {
+  // What this block is doing right now, for the badge + sorting.
+  if (group.some(r => r.disabled)) return { kind: "off", label: "無効中", matches: 0 };
+  if (paused) return { kind: "off", label: "一時停止中", matches: 0 };
+  if (!counts) return { kind: "idle", label: "有効", matches: null };
+  const matches = Math.max(...group.map(r => counts[r.selector] ?? 0));
+  if (matches > 0) return { kind: "active", label: `●動作中 ${matches}件`, matches };
+  return { kind: "idle", label: "このページに無し", matches: 0 };
+}
+function ruleRow(group, counts, paused) {
   const first = group[0];
   const disabled = group.some(r => r.disabled);
   const row = document.createElement("div");
@@ -27,13 +36,11 @@ function ruleRow(group, counts) {
   code.textContent = group.length > 1 ? `${first.rule}（他候補 ${group.length - 1}件）` : first.rule;
   const net = group.find(r => r.network?.host)?.network;
   if (net) code.textContent += ` 🌐通信ブロック: ${net.host}（${net.resourceType === "image" ? "画像" : "iframe"}）`;
-  if (disabled) code.textContent += " （無効中）";
   // Flag rules that match many elements on the current page — those are the
   // broad pre-v1.5 rules that hide neighbours. counts is null off-site.
   if (counts) {
     const worst = Math.max(...group.map(r => counts[r.selector] ?? 0));
-    if (worst > 1) code.textContent += ` ⚠ このページで${worst}件にマッチ（広すぎるかも）`;
-    else if (worst === 0) code.textContent += " （このページでは0件）";
+    if (worst > 1) code.textContent += ` ⚠ ${worst}件にマッチ（広すぎるかも）`;
   }
   const toggleLabel = document.createElement("label");
   toggleLabel.className = "toggle";
@@ -57,7 +64,11 @@ function ruleRow(group, counts) {
     say(`取り消しました: ${first.rule}`);
     render();
   });
-  row.append(toggleLabel, code, del);
+  const status = groupStatus(group, counts, paused);
+  const badge = document.createElement("span");
+  badge.className = `status ${status.kind}`;
+  badge.textContent = status.label;
+  row.append(toggleLabel, badge, code, del);
   return row;
 }
 
@@ -75,10 +86,10 @@ async function render() {
   const allEl = document.getElementById("list-all");
   cur.innerHTML = ""; allEl.innerHTML = "";
 
+  const paused = state.pausedDomains.includes(currentDomain);
   const mine = rules.filter(r => r.domain === currentDomain);
-  if (!mine.length) cur.innerHTML = `<div class="empty">このサイト (${currentDomain || "不明"}) のルールはまだありません。</div>`;
-  else {
-    let counts = null;
+  let counts = null;
+  if (mine.length) {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       const res = await chrome.tabs.sendMessage(tab.id, {
@@ -87,7 +98,33 @@ async function render() {
       });
       counts = res?.counts || null;
     } catch (_) { /* content script not in this tab; counts stay unknown */ }
-    groupRules(mine).forEach(g => cur.appendChild(ruleRow(g, counts)));
+  }
+  // Summary: totals + what is actually hiding something on this page.
+  const groups = groupRules(rules);
+  const disabledGroups = groups.filter(g => g.some(r => r.disabled)).length;
+  const mineGroups = groupRules(mine);
+  const activeGroups = mineGroups
+    .map(g => groupStatus(g, counts, paused))
+    .filter(s => s.kind === "active");
+  const activeElements = activeGroups.reduce((n, s) => n + (s.matches || 0), 0);
+  const summaryEl = document.getElementById("summary");
+  if (summaryEl) {
+    const activeText = paused
+      ? "このサイトは一時停止中（動作中のブロックなし）"
+      : counts
+        ? `今このページで<b>動作中 ${activeGroups.length}件</b>（${activeElements}要素を非表示中）`
+        : "動作状況は不明（ページを再読み込みすると確認できます）";
+    summaryEl.innerHTML =
+      `ブロックリスト全${groups.length}件（有効${groups.length - disabledGroups}・無効${disabledGroups}）` +
+      `<br>このサイト ${mineGroups.length}件 ／ ${activeText}`;
+  }
+  if (!mine.length) cur.innerHTML = `<div class="empty">このサイト (${currentDomain || "不明"}) のルールはまだありません。</div>`;
+  else {
+    const rank = { active: 0, idle: 1, off: 2 };
+    mineGroups
+      .map(g => [groupStatus(g, counts, paused), g])
+      .sort((a, b) => rank[a[0].kind] - rank[b[0].kind])
+      .forEach(([, g]) => cur.appendChild(ruleRow(g, counts, paused)));
   }
 
   if (!rules.length) {

@@ -1,1 +1,2 @@
 *.pem
+tests/node_modules/

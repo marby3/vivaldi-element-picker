@@ -23,10 +23,19 @@
   .empty { color: #777; padding: 6px 0; }
   .domain { font-weight: 700; font-size: 12px; margin-top: 8px; }
   #msg { color: #0a7a2f; min-height: 20px; }
+  .summary { background: #fff3ec; border: 1px solid #f3c4ab; border-radius: 8px;
+             padding: 8px 10px; margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; }
+  .summary b { color: #c33d0e; }
+  .status { flex: 0 0 auto; font-size: 10.5px; font-weight: 700; border-radius: 999px;
+            padding: 2px 7px; white-space: nowrap; }
+  .status.active { background: #e95420; color: #fff; }
+  .status.idle { background: #eee; color: #777; }
+  .status.off { background: #ddd; color: #666; }
 </style>
 </head>
 <body>
   <h1>Vivaldi Element Picker</h1>
+  <div id="summary" class="summary">読み込み中…</div>
   <button id="start">このページで要素を選ぶ</button>
   <button id="undo">直前のブロックを取り消す</button>
   <label style="display:flex;gap:8px;align-items:center;padding:8px 2px;cursor:pointer">
