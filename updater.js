@@ -38,9 +38,11 @@
     return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
   }
   async function fetchSignedManifest() {
+    // Cache-bust: raw.githubusercontent serves up to 5 minutes stale.
+    const bust = "?t=" + Date.now();
     const [manifestRes, sigRes] = await Promise.all([
-      fetch(MANIFEST_URL, { cache: "no-store" }),
-      fetch(SIG_URL, { cache: "no-store" }),
+      fetch(MANIFEST_URL + bust, { cache: "no-store" }),
+      fetch(SIG_URL + bust, { cache: "no-store" }),
     ]);
     if (!manifestRes.ok || !sigRes.ok) throw new Error("更新情報を取得できませんでした");
     const manifestBytes = await manifestRes.arrayBuffer();

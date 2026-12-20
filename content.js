@@ -1,5 +1,5 @@
 (() => {
-  const VEP_VERSION = "0.12.3";
+  const VEP_VERSION = "0.12.4";
   if (window.__vepLoadedVersion === VEP_VERSION) return;
   window.__vepLoadedVersion = VEP_VERSION;
   window.__vepLoaded = true;
